@@ -1,3 +1,12 @@
+# JDM Tracker
+
+Java application for processing and analyzing Juvenile Dermatomyositis healthcare data.
+
+## Project structure
+- model: domain classes
+- service: loading, analysis, reports
+- repository: patient storage
+- ui: command-line interface<<<<<<< HEAD
 # JDM Healthcare Data Application
 # JDM Tracker
 ## Project Description
@@ -34,3 +43,16 @@ The main idea behind JDM Tracker is to help explore disease progression in JDM p
 
 ## Conclusion
 This project shows how real healthcare data can be modeled and processed in Java using object-oriented design. It provides a structured way to work with patient records and better understand changes in disease activity over time.
+=======
+cat > README.md <<'EOF'
+# JDM Tracker
+
+Java application for processing and analyzing Juvenile Dermatomyositis healthcare data.
+
+## Project structure
+- model: domain classes
+- service: loading, analysis, reports
+- repository: patient storage
+- ui: command-line interface
+EOF# JDM Healthcare Data Application
+>>>>>>> 6aa2c2d (Create project folder structure)
