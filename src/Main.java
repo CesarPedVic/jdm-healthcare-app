@@ -3,9 +3,12 @@ import model.CMASScore;
 import model.LabResult;
 import model.Patient;
 import model.Visit;
+import repository.PatientRepository;
 
 public class Main {
     public static void main(String[] args) {
+
+        PatientRepository repository = new PatientRepository();
 
         Patient patient = new Patient("P001");
 
@@ -27,8 +30,10 @@ public class Main {
         patient.addVisit(visit1);
         patient.addVisit(visit2);
 
-        System.out.println("Patient ID: " + patient.getPatientId());
-        System.out.println("Number of visits: " + patient.getVisits().size());
-        System.out.println(patient);
+        repository.addPatient(patient);
+
+        System.out.println("Repository size: " + repository.size());
+        System.out.println("Patient exists: " + repository.containsPatient("P001"));
+        System.out.println("Retrieved patient: " + repository.getPatientById("P001"));
     }
 }
