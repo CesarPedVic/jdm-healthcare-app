@@ -1,21 +1,24 @@
-import model.Patient;
 import repository.PatientRepository;
 import service.DataLoader;
+import ui.ConsoleUI;
 
 public class Main {
     public static void main(String[] args) {
-
+        ConsoleUI ui = new ConsoleUI();
+        ui.start();
         PatientRepository repository = new PatientRepository();
         DataLoader loader = new DataLoader();
 
-        String patientFilePath = "data/PatientX/Patient.csv";
+        String base = "data/PatientX/";
 
-        loader.loadPatients(patientFilePath, repository);
+        loader.loadPatients(base + "Patient.csv", repository);
+        loader.loadVisits(base + "CMAS.csv", repository);
+        loader.loadBiomarkerMeasurements(
+            base + "Measurement.csv",
+            base + "LabResult.csv",
+            repository
+        );
 
-        System.out.println("Number of patients loaded: " + repository.size());
-
-        for (Patient patient : repository.getAllPatients()) {
-            System.out.println(patient);
-        }
+        loader.printSummary(repository);
     }
 }
