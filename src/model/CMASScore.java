@@ -3,11 +3,11 @@ package model;
 public class CMASScore extends Measurement {
 
     public CMASScore(double value) {
-        super(value, "score");
+        super(value, "points");
     }
 
     @Override
     public String toString() {
-        return "CMASScore{" + super.toString() + "}";
+        return "CMAS: " + getValue() + " " + getUnit();
     }
 }

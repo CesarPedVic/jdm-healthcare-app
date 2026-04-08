@@ -4,21 +4,17 @@ import ui.ConsoleUI;
 
 public class Main {
     public static void main(String[] args) {
-        ConsoleUI ui = new ConsoleUI();
-        ui.start();
+
         PatientRepository repository = new PatientRepository();
         DataLoader loader = new DataLoader();
 
-        String base = "data/PatientX/";
+        String basePath = "data/PatientX";
+        loader.loadAll(basePath, repository);
 
-        loader.loadPatients(base + "Patient.csv", repository);
-        loader.loadVisits(base + "CMAS.csv", repository);
-        loader.loadBiomarkerMeasurements(
-            base + "Measurement.csv",
-            base + "LabResult.csv",
-            repository
-        );
+        System.out.println("=== Dataset Loading Summary ===");
+        System.out.println(loader.getLoadSummary());
 
-        loader.printSummary(repository);
+        ConsoleUI ui = new ConsoleUI(repository);
+        ui.start();
     }
 }

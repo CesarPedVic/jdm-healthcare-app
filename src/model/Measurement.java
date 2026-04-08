@@ -7,7 +7,7 @@ public class Measurement {
 
     public Measurement(double value, String unit) {
         this.value = value;
-        this.unit = unit;
+        this.unit = unit == null ? "" : unit;
     }
 
     public double getValue() {
@@ -28,6 +28,6 @@ public class Measurement {
 
     @Override
     public String toString() {
-        return "value=" + value + ", unit='" + unit + "'";
+        return value + (unit.isEmpty() ? "" : " " + unit);
     }
 }

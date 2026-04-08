@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Patient {
@@ -24,7 +25,7 @@ public class Patient {
     }
 
     public String getName() {
-        return name;
+        return name == null || name.isEmpty() ? "Unknown" : name;
     }
 
     public void setName(String name) {
@@ -39,8 +40,20 @@ public class Patient {
         visits.add(visit);
     }
 
+    public Visit getOrCreateVisit(String date) {
+        for (Visit visit : visits) {
+            if (visit.getDate().equals(date)) {
+                return visit;
+            }
+        }
+        Visit newVisit = new Visit(date);
+        visits.add(newVisit);
+        visits.sort(Comparator.comparing(Visit::getDate));
+        return newVisit;
+    }
+
     @Override
     public String toString() {
-        return "Patient{patientId='" + patientId + "', name='" + name + "', visits=" + visits + "}";
+        return "Patient{patientId='" + patientId + "', name='" + getName() + "', visits=" + visits.size() + "}";
     }
 }

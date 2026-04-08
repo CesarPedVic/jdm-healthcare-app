@@ -19,6 +19,6 @@ public class BiomarkerMeasurement extends Measurement {
 
     @Override
     public String toString() {
-        return "BiomarkerMeasurement{name='" + biomarkerName + "', " + super.toString() + "}";
+        return biomarkerName + ": " + getValue() + (getUnit().isEmpty() ? "" : " " + getUnit());
     }
 }

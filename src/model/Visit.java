@@ -20,10 +20,6 @@ public class Visit {
         return date;
     }
 
-    public void setDate(String date) {
-        this.date = date;
-    }
-
     public CMASScore getCmasScore() {
         return cmasScore;
     }
@@ -36,12 +32,12 @@ public class Visit {
         return biomarkers;
     }
 
-    public void addBiomarker(BiomarkerMeasurement biomarker) {
-        biomarkers.add(biomarker);
-    }
-
     public List<LabResult> getLabResults() {
         return labResults;
+    }
+
+    public void addBiomarker(BiomarkerMeasurement biomarker) {
+        biomarkers.add(biomarker);
     }
 
     public void addLabResult(LabResult labResult) {
@@ -50,8 +46,27 @@ public class Visit {
 
     @Override
     public String toString() {
-        return "Visit{date='" + date + "', cmasScore=" + cmasScore
-                + ", biomarkers=" + biomarkers
-                + ", labResults=" + labResults + "}";
+        StringBuilder sb = new StringBuilder();
+        sb.append("Visit date: ").append(date).append("\n");
+
+        if (cmasScore != null) {
+            sb.append("  ").append(cmasScore).append("\n");
+        }
+
+        if (!biomarkers.isEmpty()) {
+            sb.append("  Biomarkers:\n");
+            for (BiomarkerMeasurement biomarker : biomarkers) {
+                sb.append("    - ").append(biomarker).append("\n");
+            }
+        }
+
+        if (!labResults.isEmpty()) {
+            sb.append("  Lab Results:\n");
+            for (LabResult result : labResults) {
+                sb.append("    - ").append(result).append("\n");
+            }
+        }
+
+        return sb.toString();
     }
 }
